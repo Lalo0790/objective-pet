@@ -1,0 +1,5 @@
+shots/
+*.env
+node_modules/
+.DS_Store
+sql/backup-*.sql
