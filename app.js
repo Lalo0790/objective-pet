@@ -1,6 +1,6 @@
 import * as db from './db.js?v=5';
 import { SKILLS, SLOTS, planInfo, weekStart, weekEnd, reviewDate, weekOf, weekMeta, exercisesOf, findExercise, addDays, todayISO, diffDays, ROADMAP } from './plan.js?v=4';
-import { renderTask, bindTask, allItems } from './tasks.js?v=2';
+import { renderTask, bindTask, allItems } from './tasks.js?v=3';
 import { $, $$, esc, toast, icons, fmtDate, fmtGrade, wordCount } from './ui.js?v=2';
 import { QUESTIONS, PARTS, LEVELS, PLACEMENT_ID, levelFor, grade } from './placement.js?v=3';
 

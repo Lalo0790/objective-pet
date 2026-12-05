@@ -85,7 +85,7 @@ export function renderTask(ex, sub, { preview } = {}){
     else if (T === 'cloze' || T === 'open'){
       body = `<div class="passage cl">${sec.textTitle ? `<h2>${esc(sec.textTitle)}</h2>` : ''}<p>${inlineHTML(sec.text, its, raw, done, T)}</p></div>${sec.bank ? `<div class="instr"><b>Words:</b> ${sec.bank.map(esc).join(' · ')}</div>` : ''}`; }
     else if (T === 'gapsent'){
-      body = `<div class="passage cl">${sec.textTitle ? `<h2>${esc(sec.textTitle)}</h2>` : ''}${esc(sec.text).split('\n').map(p=>`<p>${p.replace(/\[\[(\d+)\]\]/g, (_, n) => `<span class="gapmark"><b class="qn">${n}</b></span>`)}</p>`).join('')}</div><div class="optlist sents">${sec.options.map((o,k)=>`<span><b>${letter(k)}</b> ${esc(o)}</span>`).join('')}</div>` + its.map((it,i)=>itemHTML(it,i+1,raw,done)).join(''); }
+      body = `<div class="passage">${sec.textTitle ? `<h2>${esc(sec.textTitle)}</h2>` : ''}${esc(sec.text).split('\n').map(p=>`<p>${p.replace(/\[\[(\d+)\]\]/g, (_, n) => `<span class="gapmark"><b class="qn">${n}</b></span>`)}</p>`).join('')}</div><div class="optlist sents">${sec.options.map((o,k)=>`<span><b>${letter(k)}</b> ${esc(o)}</span>`).join('')}</div>` + its.map((it,i)=>itemHTML(it,i+1,raw,done)).join(''); }
     else if (T === 'write'){
       body = `${sec.mail ? mailHTML(sec.mail) : ''}<div class="prompt">${esc(sec.prompt)}${sec.points ? `<ul>${sec.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>` : ''}</div>${sec.starter ? `<div class="model"><b>Starts like this:</b> ${esc(sec.starter)}</div>` : ''}${sec.tips ? `<details class="guide"><summary>Ayuda / Help</summary><ul>${sec.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}${writeBox(sec, ex, sub, done, si, sec.ph)}`; }
     else if (T === 'story'){
